@@ -10,11 +10,19 @@ QalamAI helps you turn a simple idea into a blog post. Give it a topic, and let 
 
 Expo · FastAPI · LangGraph · Groq · Tavily · Neon
 
-## Setup
+## Project Structure
+
+```
+QalamAI/
+├── backend/     # FastAPI
+└── frontend/    # Expo
+```
+
+## Backend Setup
 
 ```bash
-git clone <repo-url>
-cd <repo-folder>
+git clone https://github.com/ahsangulzar009/QalamAI.git
+cd QalamAI/backend
 
 python -m venv venv
 venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
@@ -22,7 +30,7 @@ venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file:
+Create a `.env` file inside the `backend` folder (`backend/.env`):
 
 ```env
 GROQ_API_KEY=
@@ -32,6 +40,8 @@ JWT_SECRET=
 ```
 
 ## Run
+
+From the `backend` folder:
 
 ```bash
 python main.py
