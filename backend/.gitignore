@@ -1,0 +1,24 @@
+# virtual environment
+venv/
+.venv/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# python cache
+__pycache__/
+*.py[cod]
+
+
+
+# logs aur local database
+*.log
+*.db
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
