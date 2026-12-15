@@ -1,0 +1,9 @@
+from langchain_tavily import TavilySearch
+
+
+MAX_QUERIES = 3                
+MAX_RESULTS_PER_QUERY = 4      
+MAX_SNIPPET_CHARS = 400       
+
+MAX_EVIDENCE_ITEMS = min(12, MAX_QUERIES * MAX_RESULTS_PER_QUERY)
+MAX_TOTAL_CHARS = min(4500, MAX_EVIDENCE_ITEMS * MAX_SNIPPET_CHARS)

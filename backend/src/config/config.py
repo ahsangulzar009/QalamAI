@@ -18,6 +18,7 @@ class Settings(BaseSettings):
   debug: bool
   database_url: SecretStr
   groq_api_key: SecretStr
+  google_api_key: SecretStr
   tavily_api_key: SecretStr
   jwt_secret: SecretStr
 
