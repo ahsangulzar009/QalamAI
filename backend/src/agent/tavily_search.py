@@ -1,9 +1,20 @@
-from langchain_tavily import TavilySearch
+from tavily import TavilyClient
+from schema import EvidenceItem
+from src.config.config import get_settings
+
+client = TavilyClient(api_key=get_settings().tavily_api_key.get_secret_value())
 
 
-MAX_QUERIES = 3                
-MAX_RESULTS_PER_QUERY = 4      
-MAX_SNIPPET_CHARS = 400       
+def tavily_search(query: str, max_results: int = 4) -> list[EvidenceItem]:
+    response = client.search(query=query, max_results=max_results)
 
-MAX_EVIDENCE_ITEMS = min(12, MAX_QUERIES * MAX_RESULTS_PER_QUERY)
-MAX_TOTAL_CHARS = min(4500, MAX_EVIDENCE_ITEMS * MAX_SNIPPET_CHARS)
+    return [
+        EvidenceItem(
+            title=r.get("title") or r["url"],
+            url=r["url"],
+            published_at=r.get("published_date"),
+            snippet=(r.get("content") or "")[:400],
+            source=r["url"],
+        )
+        for r in response["results"]
+    ]

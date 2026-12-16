@@ -4,7 +4,7 @@ langchain-groq
 langchain-google-genai
 python-dotenv
 fastapi[standard]
-langchain-tavily
+tavily-python
 psycopg[binary]
 pyjwt
 pwdlib[argon2]
