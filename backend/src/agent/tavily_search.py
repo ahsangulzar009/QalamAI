@@ -1,5 +1,5 @@
 from tavily import TavilyClient
-from schema import EvidenceItem
+from src.agent.schema import EvidenceItem
 from src.config.config import get_settings
 
 client = TavilyClient(api_key=get_settings().tavily_api_key.get_secret_value())
